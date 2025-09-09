@@ -1,0 +1,17 @@
+neo4j:
+  name: "lab-cluster" # All 3 releases join this cluster name
+  minimumClusterSize: 3 # Wait for 3 before serving
+  password: "Neo4j!Lab123" # CHANGE ME
+  edition: "enterprise" 
+  acceptLicenseAgreement: "yes"
+  resources:
+    cpu: "0.5"
+    memory: "2Gi"
+volumes:
+  data:
+    mode: "dynamic"
+    dynamic:
+      storageClassName: "csi-hostpath-wffc"
+    requests:
+      storage: "2Gi"
+    size: "5Gi"
